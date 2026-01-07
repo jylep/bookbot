@@ -1,3 +1,4 @@
+import sys
 from stats import get_word_count, get_character_count, dictionary_to_sorted_list
 
 def get_book_text(file_path):
@@ -6,7 +7,10 @@ def get_book_text(file_path):
 
 
 def main():
-  location = "books/frankenstein.txt"
+  if len(sys.argv) != 2:
+    print("Usage: python3 main.py <path_to_book>")
+    sys.exit(1)
+  location = sys.argv[1]
   content = get_book_text(location)
   word_count = get_word_count(content)
   char_count_dictionary = get_character_count(content)
