@@ -1,4 +1,4 @@
-from stats import get_word_count, get_character_count
+from stats import get_word_count, get_character_count, dictionary_to_sorted_list
 
 def get_book_text(file_path):
   with open(file_path) as f:
@@ -6,12 +6,19 @@ def get_book_text(file_path):
 
 
 def main():
-  content = get_book_text("books/frankenstein.txt")
+  location = "books/frankenstein.txt"
+  content = get_book_text(location)
   word_count = get_word_count(content)
+  char_count_dictionary = get_character_count(content)
+  sorted_char_count_list = dictionary_to_sorted_list(char_count_dictionary)
+  print("============ BOOKBOT ============")
+  print(f"Analyzing book found at {location}...")
+  print("----------- Word Count ----------")
   print(f"Found {word_count} total words")
-  letter_dictionary = get_character_count(content)
-  print(letter_dictionary)
-
+  print("--------- Character Count -------")
+  for char_dict in sorted_char_count_list:
+    print(f"{char_dict["char"]}: {char_dict["num"]}")
+  print("============= END ===============")
 
 
 main()
